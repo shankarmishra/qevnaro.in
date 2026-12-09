@@ -14,7 +14,7 @@ const FACTS = [
 
 /** Plain, checkable facts in place of vanity metrics. */
 export const ProofStrip: React.FC = () => (
-  <section className="border-y border-line bg-surface" aria-label="Qevnaro at a glance">
+  <section className="scroll-mt-24 border-y border-line bg-surface" aria-label="Qevnaro at a glance">
     <div className="container-x grid gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_repeat(4,1fr)] lg:items-end lg:gap-x-10">
       <div>
         <p className="t-micro text-fg-muted">Live products we built</p>

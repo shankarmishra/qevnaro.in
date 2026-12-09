@@ -6,7 +6,8 @@ import { Accordion } from '../ui/Accordion';
 import { PageHero, SectionHead } from '../ui/PageHero';
 import { SEO } from '../ui/SEO';
 import type { LineArtKind } from '../ui/line-art/LineArt';
-import { ServiceObject, objectFor } from '../ui/ServiceObject';
+import { ServiceObject } from '../ui/ServiceObject';
+import { objectFor } from '../../lib/service3d';
 import { FinalCTA } from '../home/FinalCTA';
 import { faqSchema, serviceSchema } from '../../lib/schema';
 import { SERVICE_SHORT } from '../../data/services';
@@ -100,7 +101,7 @@ export const ServiceDetailLayout: React.FC<{ data: ServicePageData; children?: R
 
       <QuickAnswer
         q={`What is ${short}, and who provides it?`}
-        a={`${data.overview[0]} Qevnaro provides ${short.toLowerCase().startsWith('seo') || /^[A-Z]{2,}/.test(short) ? short : short.toLowerCase()} from Noida and Bengaluru for businesses across India and in the US, UAE, UK, Australia and Canada, quoted by scope after a short call.`}
+        a={`${data.overview[0]} Qevnaro provides ${short.toLowerCase().startsWith('seo') || /^[A-Z]{2,}/.test(short) ? short : short.toLowerCase()} remotely for businesses across India and in the US, UAE, UK, Australia and Canada, quoted by scope after a short call.`}
       />
 
       {/* 2. Direct answer + why */}

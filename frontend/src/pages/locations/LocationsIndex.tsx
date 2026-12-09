@@ -9,13 +9,11 @@ import { CITIES, COUNTRIES, SECTOR_LABEL } from '../../data/geo';
 import { site } from '../../lib/site';
 
 export default function LocationsIndex() {
-  const offices = CITIES.filter((c) => c.office);
-  const remote = CITIES.filter((c) => !c.office);
   return (
     <div className="bg-canvas text-fg">
       <SEO
-        title="Locations: Offices in Noida and Bengaluru, Clients Across India and Abroad"
-        description={`Qevnaro has offices in Noida and Bengaluru and works with businesses in ${remote.map((c) => c.name).join(', ')}, and in the US, UAE, UK, Australia and Canada.`}
+        title="Locations: Serving Businesses Across India and Worldwide"
+        description={`Qevnaro works remotely with businesses in ${CITIES.map((c) => c.name).join(', ')}, and in the US, UAE, UK, Australia and Canada.`}
         path="/locations"
         jsonLd={{
           '@context': 'https://schema.org',
@@ -27,36 +25,17 @@ export default function LocationsIndex() {
       <PageHero
         crumbs={[{ label: 'Locations' }]}
         eyebrow="Where we work"
-        title="Two offices, clients everywhere."
+        title="Remote-first team, clients everywhere."
         accent="everywhere."
-        lead="Our team works from Noida and Bengaluru. We serve businesses across India's major cities remotely, and clients in five other countries."
+        lead="We work remotely with businesses across India's major cities and serve clients across five international markets."
         actions={<Button to="/contact">Talk to us</Button>}
       />
 
-      <section className="section-y border-b border-line bg-surface">
-        <div className="container-x">
-          <SectionHead eyebrow="Offices" title="Where you can find us" />
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {offices.map((c) => (
-              <Link key={c.slug} to={`/locations/${c.slug}`} className="group notch-tr bg-brand-navy p-8 text-white sm:p-10" data-cursor="View">
-                <p className="t-micro text-white/60">{c.office!.locality} · {c.region}</p>
-                <h2 className="t-h1 mt-4 text-white">{c.name}</h2>
-                <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/75">{c.market.split('. ')[0]}.</p>
-                <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-white">
-                  <span className="link-underline">Qevnaro {c.name}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section-y border-b border-line bg-canvas">
         <div className="container-x">
-          <SectionHead eyebrow="India" title="Cities we serve remotely" accent="remotely" />
+          <SectionHead eyebrow="India" title="Cities we serve across India" accent="India" />
           <ul className="mt-10 grid gap-x-10 border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
-            {remote.map((c, i) => (
+            {CITIES.map((c, i) => (
               <Reveal as="li" key={c.slug} delay={(i % 3) * 0.04} className="h-full border-b border-line">
                   <Link to={`/locations/${c.slug}`} className="group block py-6">
                     <span className="flex items-center justify-between">

@@ -78,13 +78,12 @@ function CityView({ service, city }: { service: string; city: City }) {
   const svc = CITY_SERVICES[service];
   const path = `/services/${service}/${city.slug}`;
   const faqs = cityFaqs(svc.label, city);
-  const office = city.office;
-  const officeAngle = office && svc.angle?.[city.slug as 'noida' | 'bengaluru'];
+  const cityAngle = svc.angle?.[city.slug as 'noida' | 'bengaluru'];
   const typical =
-    (office && svc.typical?.[city.slug as 'noida' | 'bengaluru']) ||
+    svc.typical?.[city.slug as 'noida' | 'bengaluru'] ||
     city.sectors.map((s) => SERVICE_SECTOR_PROJECTS[service]?.[s]).filter((x): x is string => !!x).slice(0, 5);
   const title = `${svc.titleNoun} in ${city.name}`;
-  const description = `${svc.label} for businesses in ${city.name}${office ? `, from our office in ${office.locality}` : ', delivered remotely from Noida and Bengaluru'}. ${svc.what.split('. ')[0]}.`;
+  const description = `${svc.label} for businesses in ${city.name}, delivered remotely across India. ${svc.what.split('. ')[0]}.`;
   const others = servicesForCity(city).filter((s) => s !== service);
 
   return (
@@ -98,7 +97,7 @@ function CityView({ service, city }: { service: string; city: City }) {
 
       <PageHero
         crumbs={[{ label: 'Services', to: '/services' }, { label: svc.label, to: `/services/${service}` }, { label: city.name }]}
-        eyebrow={office ? `${city.name} · ${office.locality}` : `${city.name} · ${city.region}`}
+        eyebrow={`${city.name} · ${city.region}`}
         title={`${svc.label} in ${city.name}`}
         accent={city.name}
         lead={svc.what}
@@ -112,9 +111,7 @@ function CityView({ service, city }: { service: string; city: City }) {
 
       <QuickAnswer
         q={`Who offers ${svc.label.toLowerCase()} in ${city.name}?`}
-        a={`Qevnaro provides ${svc.label.toLowerCase()} for businesses in ${city.name} and ${city.areas.slice(0, 3).join(', ')}, ${
-          office ? `from its office in ${office.locality}, ${city.name}` : 'working remotely from its offices in Noida and Bengaluru'
-        }. Work is quoted by scope after a short call, with a written proposal covering deliverables, timeline and cost.`}
+        a={`Qevnaro provides ${svc.label.toLowerCase()} for businesses in ${city.name} and ${city.areas.slice(0, 3).join(', ')} through dedicated remote delivery. Work is quoted by scope after a short call, with a written proposal covering deliverables, timeline and cost.`}
       />
 
       <section className="section-y border-b border-line bg-surface">
@@ -123,8 +120,8 @@ function CityView({ service, city }: { service: string; city: City }) {
             <SectionHead eyebrow={`The ${city.headline} market`} title={`What ${svc.label.toLowerCase()} needs to do here`} accent="here" />
             <Reveal>
               <div className="mt-8 space-y-5">
-                {officeAngle && <p className="text-xl leading-relaxed text-fg">{officeAngle}</p>}
-                <p className={officeAngle ? 'text-[17px] leading-relaxed text-fg-soft' : 'text-xl leading-relaxed text-fg'}>{city.market}</p>
+                {cityAngle && <p className="text-xl leading-relaxed text-fg">{cityAngle}</p>}
+                <p className={cityAngle ? 'text-[17px] leading-relaxed text-fg-soft' : 'text-xl leading-relaxed text-fg'}>{city.market}</p>
                 <p className="text-[17px] leading-relaxed text-fg-soft">{city.buyers}</p>
               </div>
             </Reveal>
@@ -162,9 +159,9 @@ function CityView({ service, city }: { service: string; city: City }) {
           <div className="lg:col-span-5">
             <div className="notch-tr bg-brand-navy p-8 text-white sm:p-10">
               <MapPin className="h-5 w-5 text-[#7FA8FF]" />
-              <h2 className="t-h3 mt-4 text-white">{office ? `Qevnaro ${city.name}` : `Serving ${city.name}`}</h2>
+              <h2 className="t-h3 mt-4 text-white">Serving {city.name}</h2>
               <p className="mt-2 text-[15px] text-white/75">
-                {office ? `${office.locality}, ${city.name}, ${city.region} ${office.postalCode}` : `Delivered remotely from Noida and Bengaluru, with in-person meetings for larger projects.`}
+                Delivered remotely via calls, WhatsApp and shared boards, with planned on-site meetings for larger projects.
               </p>
               <p className="t-micro mt-7 text-white/60">Areas we serve</p>
               <p className="mt-2 text-[15px] leading-relaxed text-white/85">{city.areas.join(' · ')}</p>

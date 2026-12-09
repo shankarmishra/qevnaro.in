@@ -1,6 +1,5 @@
 /**
- * Places Qevnaro serves, with enough local substance that each page says something specific.
- * Offices are real (Noida, Bengaluru). Every other city is served remotely, and pages say so.
+ * Places Qevnaro serves remotely, with enough local substance that each page says something specific.
  */
 
 export type SectorKey =
@@ -27,8 +26,6 @@ export interface City {
   slug: string;
   name: string;
   region: string;
-  /** Real office details, only for Noida and Bengaluru. */
-  office?: { locality: string; postalCode: string };
   headline: string;
   market: string;
   buyers: string;
@@ -42,7 +39,6 @@ export const CITIES: City[] = [
     slug: 'noida',
     name: 'Noida',
     region: 'Uttar Pradesh',
-    office: { locality: 'Sector 62', postalCode: '201309' },
     headline: 'Noida and Delhi NCR',
     market:
       'Noida sits inside one of the most crowded business markets in India. IT and services companies fill Sectors 62, 63 and the Expressway corridor, electronics and manufacturing units run through Phase 2 and Greater Noida, and real-estate developers, schools, coaching institutes and clinics all compete for the same local customer.',
@@ -56,7 +52,6 @@ export const CITIES: City[] = [
     slug: 'bengaluru',
     name: 'Bengaluru',
     region: 'Karnataka',
-    office: { locality: 'HSR Layout', postalCode: '560102' },
     headline: 'Bengaluru',
     market:
       'Bengaluru is a product city. HSR Layout, Koramangala and Indiranagar are dense with startups and SaaS teams, Whitefield and Electronic City house larger technology companies, and the same neighbourhoods support one of the most competitive restaurant, café and consumer-brand scenes in the country.',

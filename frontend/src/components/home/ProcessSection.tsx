@@ -4,7 +4,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { Eyebrow, Reveal, SplitHeading } from '../ui/Reveal';
 
-export const PROCESS_STEPS = [
+const PROCESS_STEPS = [
   {
     n: '01', title: 'Discover',
     desc: 'We understand your business, audience and goals before proposing anything.',

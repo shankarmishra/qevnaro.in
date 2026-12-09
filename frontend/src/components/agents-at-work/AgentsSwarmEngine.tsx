@@ -195,6 +195,7 @@ export const AgentsSwarmEngine: React.FC<AgentsSwarmEngineProps> = ({
           w: blockWidth,
           h: blockHeight,
           agentColor: agent.color,
+          agentTextColor: agent.textColor,
           agentName: agent.name,
         },
       }));
@@ -410,22 +411,22 @@ export const AgentsSwarmEngine: React.FC<AgentsSwarmEngineProps> = ({
           >
             {/* Live Dimension & Agent Tag */}
             <span
-              className="absolute -top-7 left-0 rounded px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-canvas shadow-md"
-              style={{ backgroundColor: m.agentColor }}
+              className="absolute -top-7 left-0 rounded px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider shadow-md"
+              style={{ backgroundColor: m.agentColor, color: m.agentTextColor }}
             >
               {m.agentName} · {Math.round(m.w)} × {Math.round(m.h)} px
             </span>
           </div>
         ))}
 
-        {/* 12 Named Agent Cursors — on mobile, only show active builders to eliminate clutter */}
+        {/* Active Agent Cursors — stay hidden until dispatched so they never pile over the headline */}
         {cursors.map((c) => (
           <div
             key={c.id}
-            className={`agent-cursor absolute will-change-transform transition-opacity duration-300 ${!c.active ? 'hidden md:block' : ''}`}
+            className="agent-cursor absolute will-change-transform transition-opacity duration-300"
             style={{
               transform: `translate3d(${c.x}px, ${c.y}px, 0)`,
-              opacity: isBuilding || c.active ? 1 : 0.85,
+              opacity: c.active ? 1 : 0,
             }}
           >
             {/* SVG Pointer Arrow */}

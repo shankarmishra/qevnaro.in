@@ -137,7 +137,7 @@ function GlobalIndex() {
     <div className="bg-canvas text-fg">
       <SEO
         title="Global: Working with Qevnaro from the US, UAE, UK, Australia and Canada"
-        description="Qevnaro works with businesses outside India from its team in Noida and Bengaluru. How it works for clients in the United States, UAE, United Kingdom, Australia and Canada."
+        description="Qevnaro works with businesses outside India through remote delivery. How it works for clients in the United States, UAE, United Kingdom, Australia and Canada."
         path="/global"
       />
       <PageHero

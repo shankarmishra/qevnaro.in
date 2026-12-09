@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import Lenis from 'lenis';
 
@@ -11,15 +11,15 @@ import { QEVNARO_CHEVRON_PATH, QEVNARO_NAVY_PATH } from './components/common/Qev
 import { REDIRECTS } from './routes';
 import { EASE } from './lib/motion';
 import { Cursor } from './components/ui/Motion';
-import { useIdle } from './components/ui/ServiceObject';
+import { useIdle } from './lib/service3d';
+import { useMedia } from './lib/useVisible';
 
 const SceneRoot = lazy(() => import('./components/three/SceneRoot'));
 
 /** The shared 3D canvas loads after first paint, in the browser only. */
 function LazyScene() {
   const idle = useIdle(1500);
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => setDesktop(window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches), []);
+  const desktop = useMedia('(pointer: fine) and (min-width: 1024px)');
   if (!idle || !desktop) return null;
   return (
     <Suspense fallback={null}>
@@ -113,17 +113,14 @@ const titleOf = (pathname: string) => {
 /** Navy curtain carrying the logo mark; rises over the old page and lifts off the new one. */
 function Curtain() {
   const { pathname } = useLocation();
-  const first = useRef(true);
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
+  const [prevPath, setPrevPath] = useState(pathname);
   const [run, setRun] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setRun(pathname);
-  }, [pathname]);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    if (!reduced) setRun(pathname);
+  }
 
   return (
     <AnimatePresence>

@@ -88,13 +88,11 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), robots);
 // ---- llms.txt and llms-full.txt -----------------------------------------
 const svc = Object.fromEntries(data.services.map((s) => [s.slug, s]));
 const link = (title, p, desc) => `- [${title}](${BASE}${p}): ${desc}`;
-const office = (o) => `${o.locality}, ${o.city}, ${o.region} ${o.postalCode}, India`;
-
 const llms = `# ${data.site.name}
 
 > ${data.site.description}
 
-${data.site.name} has offices in ${data.offices.map((o) => `${o.city} (${o.locality})`).join(' and ')}. Contact: ${data.site.email}, ${data.site.phone}.
+${data.site.name} is a remote-first technology and digital growth agency serving clients across India and worldwide. Contact: ${data.site.email}, ${data.site.phone}.
 
 ## Services
 ${data.groups
@@ -107,11 +105,8 @@ ${data.projects.map((p) => link(p.name, `/work/${p.slug}`, `${p.desc} Live at ${
 ## Industries
 ${data.industries.map((i) => link(i.name, `/industries/${i.slug}`, i.desc)).join('\n')}
 
-## Offices
-${data.offices.map((o) => link(`${data.site.name} ${o.city}`, `/locations/${o.slug}`, `Office at ${office(o)}. Serves ${o.serves.join(', ')}.`)).join('\n')}
-
 ## Cities served in India
-${data.cities.filter((c) => !c.office).map((c) => link(c.name, `/locations/${c.slug}`, `Served remotely. ${c.desc}`)).join('\n')}
+${data.cities.map((c) => link(c.name, `/locations/${c.slug}`, `Remote delivery. ${c.desc}`)).join('\n')}
 
 ## Outside India
 ${data.countries.map((c) => link(c.name, `/global/${c.slug}`, c.desc)).join('\n')}
@@ -141,8 +136,7 @@ ${data.site.description}
 Website: ${BASE}
 Email: ${data.site.email}
 Phone: ${data.site.phone}
-Offices:
-${data.offices.map((o) => `- ${office(o)} (serves ${o.serves.join(', ')})`).join('\n')}
+Delivery: Remote-first across India and global markets.
 
 ## What ${data.site.name} does
 ${data.groups.map((g) => `\n### ${g.key}\n${g.blurb}\n${g.slugs.map((s) => `- ${svc[s].title}: ${svc[s].desc} (${BASE}/services/${s})`).join('\n')}`).join('\n')}
@@ -154,7 +148,7 @@ ${data.projects.map((p) => `- ${p.name}: ${p.desc} Live at ${p.url}. Case study:
 ${data.industries.map((i) => `- ${i.name}: ${i.desc}`).join('\n')}
 
 ## Where Qevnaro works
-${data.cities.map((c) => `- ${c.name}${c.office ? ' (office)' : ' (served remotely)'}: ${c.services.map((s) => s.label).join(', ')}. ${BASE}/locations/${c.slug}`).join('\n')}
+${data.cities.map((c) => `- ${c.name} (remote delivery): ${c.services.map((s) => s.label).join(', ')}. ${BASE}/locations/${c.slug}`).join('\n')}
 ${data.countries.map((c) => `- ${c.name}: ${c.desc} ${BASE}/global/${c.slug}`).join('\n')}
 
 ## Glossary
@@ -179,6 +173,15 @@ const vercel = {
     {
       source: '/assets/(.*)\\.(webp|avif|jpg|png|svg)',
       headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+    },
+    {
+      source: '/(.*)',
+      headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      ],
     },
   ],
 };

@@ -16,7 +16,7 @@ export const SplitText: React.FC<{
   play?: boolean;
   delay?: number;
   stagger?: number;
-}> = ({ text, as = 'h1', className, accent, delay = 0, stagger = 0.02 }) => {
+}> = ({ text, as = 'h1', className, accent, delay = 0, stagger = 0.015 }) => {
   const Tag = as;
   const accents = accent ? accent.split(' ') : [];
   const words = text.split(' ');
@@ -27,7 +27,7 @@ export const SplitText: React.FC<{
       <span aria-hidden="true">
         {words.map((w, wi) => (
           <React.Fragment key={wi}>
-            <span className="-mb-[0.16em] inline-block overflow-hidden whitespace-nowrap pb-[0.16em] align-bottom">
+            <span className="-mb-[0.22em] inline-block overflow-hidden whitespace-nowrap pb-[0.22em] align-bottom">
               <span className={accents.includes(w) ? 'serif-accent inline-block' : 'inline-block'}>
                 {[...w].map((c, ci) => {
                   const i = n++;

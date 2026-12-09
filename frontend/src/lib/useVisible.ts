@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /** True while the element is on screen. Used to pause canvases that are scrolled away. */
 export function useVisible<T extends Element>(rootMargin = '0px') {
@@ -14,15 +14,17 @@ export function useVisible<T extends Element>(rootMargin = '0px') {
   return [ref, visible] as const;
 }
 
-/** Media query that is false on the server and during hydration, then updates. */
+/** Media query that is false on the server and during hydration, then updates reactively. */
 export function useMedia(query: string) {
-  const [matches, setMatches] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const on = () => setMatches(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [query]);
-  return matches;
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      if (typeof window === 'undefined') return () => {};
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', cb);
+      return () => mq.removeEventListener('change', cb);
+    },
+    [query],
+  );
+  const getSnapshot = () => (typeof window !== 'undefined' ? window.matchMedia(query).matches : false);
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }

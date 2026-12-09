@@ -6,7 +6,6 @@ import { SERVICES_LIST, SERVICE_SHORT } from '../../data/services';
 import { industries } from '../../data/industries';
 import { INSIGHTS } from '../../data/insights';
 import { projects } from '../../lib/projects';
-import { offices } from '../../lib/site';
 import { DUR, EASE } from '../../lib/motion';
 
 interface Item {
@@ -44,7 +43,8 @@ export const CommandMenu: React.FC = () => {
       ...SERVICES_LIST.map((s) => ({ title: SERVICE_SHORT[s.slug] ?? s.title, group: 'Services', href: `/services/${s.slug}` })),
       ...projects.map((p) => ({ title: p.name, group: 'Work', href: `/work/${p.slug}` })),
       ...industries.map((i) => ({ title: i.name, group: 'Industries', href: `/industries/${i.slug}` })),
-      ...offices.map((o) => ({ title: `${o.city} office`, group: 'Locations', href: `/locations/${o.slug}` })),
+      { title: 'India markets', group: 'Locations', href: '/locations' },
+      { title: 'Global delivery', group: 'Locations', href: '/global' },
       ...INSIGHTS.map((a) => ({ title: a.title, group: 'Insights', href: `/insights/${a.slug}` })),
     ],
     [],
@@ -85,7 +85,6 @@ export const CommandMenu: React.FC = () => {
   useEffect(() => {
     if (open) input.current?.focus();
   }, [open]);
-  useEffect(() => setIndex(0), [query]);
   useEffect(() => {
     list.current?.querySelector<HTMLElement>(`[data-i="${index}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [index]);
@@ -141,7 +140,10 @@ export const CommandMenu: React.FC = () => {
               <input
                 ref={input}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setIndex(0);
+                }}
                 placeholder="Search services, work, industries, articles"
                 aria-label="Search"
                 role="combobox"

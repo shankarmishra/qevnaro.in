@@ -11,29 +11,23 @@ import { NotFound } from '../NotFound';
 import { CITY_SERVICES, servicesForCity } from '../../data/cityServices';
 import { CITIES, SECTOR_LABEL, getCity } from '../../data/geo';
 import { SERVICE_GROUPS, SERVICE_SHORT } from '../../data/services';
-import { faqSchema, localBusinessSchema } from '../../lib/schema';
+import { faqSchema } from '../../lib/schema';
 import { site, whatsappLink } from '../../lib/site';
 
-/** A city page: real office details where we have one, honest remote service everywhere else. */
+/** A city page: regional market planning with remote-first delivery. */
 export default function LocationPage() {
   const { city: slug } = useParams<{ city: string }>();
   const city = getCity(slug);
   if (!city) return <NotFound />;
 
-  const office = city.office;
   const services = servicesForCity(city);
   const wa = whatsappLink(`Hi Qevnaro, I am in ${city.name} and would like to discuss a project.`);
   const nearby = CITIES.filter((c) => c.slug !== city.slug).slice(0, 8);
   const faqs = [
-    office
-      ? {
-          q: `Where is Qevnaro's ${city.name} office?`,
-          a: `Our ${city.name} office is in ${office.locality}, ${city.name}, ${city.region} ${office.postalCode}. Please contact us before visiting so the right person is available.`,
-        }
-      : {
-          q: `Does Qevnaro have an office in ${city.name}?`,
-          a: `No. Qevnaro's offices are in Noida and Bengaluru. We work with ${city.name} businesses remotely and can plan in-person meetings for larger projects.`,
-        },
+    {
+      q: `How does Qevnaro work with businesses in ${city.name}?`,
+      a: `We work remotely with ${city.name} businesses over video calls, WhatsApp and shared project boards, with planned on-site meetings for larger projects.`,
+    },
     {
       q: `Which areas of ${city.name} do you work with?`,
       a: `We work with businesses across ${city.areas.join(', ')} and the surrounding region.`,
@@ -47,32 +41,30 @@ export default function LocationPage() {
       a: `Most of our ${city.name} work is for ${city.sectors.slice(0, 4).map((s) => SECTOR_LABEL[s].toLowerCase()).join(', ')}, and we take on other sectors too.`,
     },
   ];
-  const localSchema = office
-    ? localBusinessSchema(city.slug)
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: `Web development and digital marketing in ${city.name}`,
-        provider: { '@id': `${site.url}/#organization`, '@type': 'Organization', name: site.name },
-        areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: city.region } },
-        url: `${site.url}/locations/${city.slug}`,
-      };
+  const localSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Web development and digital marketing in ${city.name}`,
+    provider: { '@id': `${site.url}/#organization`, '@type': 'Organization', name: site.name },
+    areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: city.region } },
+    url: `${site.url}/locations/${city.slug}`,
+  };
 
   return (
     <div className="bg-canvas text-fg">
       <SEO
         title={`Web Development & Digital Marketing Agency in ${city.name} | Qevnaro`}
-        description={`${office ? `Qevnaro's ${city.name} office in ${office.locality}` : `Qevnaro works with ${city.name} businesses remotely`}: website and app development, SEO, GEO, performance marketing, branding and AI automation for ${city.areas.slice(0, 4).join(', ')}.`}
+        description={`Qevnaro works with ${city.name} businesses remotely: website and app development, SEO, GEO, performance marketing, branding and AI automation for ${city.areas.slice(0, 4).join(', ')}.`}
         path={`/locations/${city.slug}`}
-        jsonLd={[localSchema, faqSchema(faqs)].filter(Boolean) as object[]}
+        jsonLd={[localSchema, faqSchema(faqs)]}
       />
 
       <PageHero
         crumbs={[{ label: 'Locations', to: '/locations' }, { label: city.name }]}
-        eyebrow={office ? `${office.locality} · ${city.region}` : `${city.region} · served remotely`}
+        eyebrow={`${city.region} · remote delivery`}
         title={`Qevnaro in ${city.name}`}
         accent={city.name}
-        lead={`A technology and digital growth agency ${office ? `in ${office.locality}` : `working with ${city.name} businesses`}. We build websites and apps, and run the search, advertising and automation that grow them, across ${city.headline}.`}
+        lead={`A technology and digital growth agency working with ${city.name} businesses. We build websites and apps, and run the search, advertising and automation that grow them, across ${city.headline}.`}
         actions={
           <>
             <Button to="/contact">Start a project</Button>
@@ -83,7 +75,7 @@ export default function LocationPage() {
 
       <QuickAnswer
         q={`Is there a good web development and digital marketing agency in ${city.name}?`}
-        a={`Qevnaro builds websites and apps and runs SEO, ads and AI automation for ${city.name} businesses${office ? ` from its office in ${office.locality}` : ', working remotely from its offices in Noida and Bengaluru'}. Two of its live products, Pulse n Care and MenusQR, can be checked online, and every project is quoted in writing after a short call.`}
+        a={`Qevnaro builds websites and apps and runs SEO, ads and AI automation for ${city.name} businesses through dedicated remote delivery. Two of its live products, Pulse n Care and MenusQR, can be checked online, and every project is quoted in writing after a short call.`}
       />
 
       <section className="section-y border-b border-line bg-surface">
@@ -106,21 +98,11 @@ export default function LocationPage() {
 
           <aside className="lg:col-span-5">
             <div className="notch-tr bg-brand-navy p-8 text-white sm:p-10 lg:sticky lg:top-28">
-              <p className="t-micro text-white/60">{office ? 'Office' : 'How we work here'}</p>
-              {office ? (
-                <address className="mt-3 not-italic">
-                  <span className="t-h3 block text-white">Qevnaro {city.name}</span>
-                  <span className="mt-2 block text-[15px] leading-relaxed text-white/80">
-                    {office.locality}, {city.name}<br />
-                    {city.region} {office.postalCode}, India
-                  </span>
-                </address>
-              ) : (
-                <p className="mt-3 text-[15px] leading-relaxed text-white/85">
-                  Remote delivery from our Noida and Bengaluru offices: video calls, WhatsApp and a shared project board,
-                  with in-person meetings for larger projects.
-                </p>
-              )}
+              <p className="t-micro text-white/60">How we work here</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/85">
+                Remote delivery via video calls, WhatsApp and a shared project board, with planned on-site meetings for
+                larger engagements.
+              </p>
               <ul className="mt-7 space-y-3 text-[15px]">
                 {site.phone && (
                   <li><a href={`tel:${site.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-3 text-white hover:underline"><Phone className="h-4 w-4 text-[#7FA8FF]" />{site.phone}</a></li>

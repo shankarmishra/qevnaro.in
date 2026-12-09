@@ -69,7 +69,7 @@ export const SwarmActivityLog: React.FC<SwarmActivityLogProps> = ({
                 onClick={onSkip}
                 className="ml-1 rounded bg-brand-blue/30 px-2 py-0.5 text-[10px] font-semibold text-brand-sky hover:bg-brand-blue/50 border border-brand-blue/40"
               >
-                Skip ⚡
+                Skip
               </button>
             )}
           </motion.div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   animate,
   motion,
@@ -19,29 +19,56 @@ import {
  * elements with data-cursor="View" show that label inside the ring. Fine pointers only; the
  * native cursor stays visible.
  */
+const subscribeFineCursor = (cb: () => void) => {
+  if (typeof window === 'undefined') return () => {};
+  const m1 = window.matchMedia('(pointer: fine)');
+  const m2 = window.matchMedia('(prefers-reduced-motion: reduce)');
+  m1.addEventListener('change', cb);
+  m2.addEventListener('change', cb);
+  return () => {
+    m1.removeEventListener('change', cb);
+    m2.removeEventListener('change', cb);
+  };
+};
+
+const getFineCursor = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const Cursor: React.FC = () => {
-  const [on, setOn] = useState(false);
+  const on = useSyncExternalStore(subscribeFineCursor, getFineCursor, () => false);
   const [label, setLabel] = useState('');
   const [hot, setHot] = useState(false);
+  const lastTargetRef = useRef<EventTarget | null>(null);
+  const lastElRef = useRef<Element | null>(null);
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const rx = useSpring(x, { stiffness: 300, damping: 30, mass: 0.6 });
   const ry = useSpring(y, { stiffness: 300, damping: 30, mass: 0.6 });
 
   useEffect(() => {
-    const fine = window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine) return;
-    setOn(true);
+    if (!on) return;
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
-      const el = (e.target as HTMLElement | null)?.closest?.('[data-cursor], a, button, [role="button"], summary');
-      setHot(!!el);
-      setLabel(el?.getAttribute('data-cursor') ?? '');
+      if (e.target === lastTargetRef.current) return;
+      lastTargetRef.current = e.target;
+      const el = (e.target as HTMLElement | null)?.closest?.('[data-cursor], a, button, [role="button"], summary') ?? null;
+      if (el === lastElRef.current) return;
+      lastElRef.current = el;
+      const nextHot = !!el;
+      const nextLabel = el?.getAttribute('data-cursor') ?? '';
+      setHot((prev) => (prev === nextHot ? prev : nextHot));
+      setLabel((prev) => (prev === nextLabel ? prev : nextLabel));
     };
     const leave = () => {
+      lastTargetRef.current = null;
+      lastElRef.current = null;
       x.set(-100);
       y.set(-100);
+      setHot(false);
+      setLabel('');
     };
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', leave);
@@ -49,7 +76,7 @@ export const Cursor: React.FC = () => {
       window.removeEventListener('pointermove', move);
       document.removeEventListener('pointerleave', leave);
     };
-  }, [x, y]);
+  }, [on, x, y]);
 
   if (!on) return null;
   const size = label ? 88 : hot ? 46 : 30;
@@ -76,16 +103,15 @@ export const Cursor: React.FC = () => {
 /* ───────────────────────────── Count up ───────────────────────────── */
 
 /** Counts from 0 to the value when scrolled into view. */
-export const CountUp: React.FC<{ value: number; className?: string; duration?: number }> = ({ value, className, duration = 1.6 }) => {
+export const CountUp: React.FC<{ value: number; className?: string; duration?: number }> = ({ value, className, duration = 0.65 }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, margin: '-60px' });
+  const seen = useInView(ref, { once: true, margin: '-20px' });
   const [n, setN] = useState(value);
   const started = useRef(false);
   useEffect(() => {
     if (!seen || started.current) return;
     started.current = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setN(0);
     const c = animate(0, value, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [seen, value, duration]);
@@ -146,29 +172,6 @@ export const VelocityMarquee: React.FC<{ items: string[]; baseSpeed?: number; cl
 };
 
 /* ───────────────────────────── Hover preview ───────────────────────────── */
-
-/**
- * A floating card that follows the pointer while it is over a list, showing a preview of the
- * hovered row. Rows call `show(id)` on enter; the container calls `hide()` on leave.
- */
-export function useHoverPreview() {
-  const [active, setActive] = useState<string | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 26, mass: 0.5 });
-  const sy = useSpring(y, { stiffness: 220, damping: 26, mass: 0.5 });
-  const [fine, setFine] = useState(false);
-  useEffect(() => setFine(window.matchMedia('(hover: hover) and (pointer: fine)').matches), []);
-
-  const bind = {
-    onPointerMove: (e: React.PointerEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-    },
-    onPointerLeave: () => setActive(null),
-  };
-  return { active: fine ? active : null, show: setActive, bind, sx, sy };
-}
 
 export const HoverCard: React.FC<{
   open: boolean;

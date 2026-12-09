@@ -12,7 +12,7 @@ const PROBLEMS = [
 
 /** Who we are, in one paragraph that reads itself as you scroll. */
 export const Manifesto: React.FC = () => (
-  <section id="intro" className="section-y scroll-mt-20 bg-canvas">
+  <section id="intro" className="section-y scroll-mt-24 bg-canvas">
     <div className="container-x">
       <Reveal><Eyebrow>Who we are</Eyebrow></Reveal>
       <h2 className="sr-only">One partner for technology, design and marketing</h2>

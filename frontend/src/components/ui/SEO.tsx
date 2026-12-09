@@ -54,9 +54,9 @@ const build = ({ title, description, path, image, jsonLd, noindex, type = 'websi
  * static HTML); in the browser it keeps document.head in sync on navigation.
  */
 export const SEO = (props: Props) => {
-  const collector = useContext(HeadContext);
+  const collect = useContext(HeadContext);
   const head = build(props);
-  if (collector) collector.head = head;
+  collect?.(head);
 
   const key = JSON.stringify(head);
   useEffect(() => {

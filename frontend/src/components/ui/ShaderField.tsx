@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 
@@ -30,28 +30,63 @@ void main(){
  */
 export const ShaderField: React.FC<{ tone?: 'light' | 'dark'; className?: string }> = ({ tone = 'light', className = '' }) => {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-    if (!gl) return;
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      setFailed(true);
+    };
+    const onRestored = () => setFailed(false);
+    canvas.addEventListener('webglcontextlost', onLost);
+    canvas.addEventListener('webglcontextrestored', onRestored);
+
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: true, powerPreference: 'low-power' });
+    if (!gl || gl.isContextLost()) {
+      setFailed(true);
+      return () => {
+        canvas.removeEventListener('webglcontextlost', onLost);
+        canvas.removeEventListener('webglcontextrestored', onRestored);
+      };
+    }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const sh = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
+      const s = gl.createShader(type);
+      if (!s) return null;
       gl.shaderSource(s, src);
       gl.compileShader(s);
       return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
     };
     const vs = sh(gl.VERTEX_SHADER, VERT);
     const fs = sh(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
-    const prog = gl.createProgram()!;
+    if (!vs || !fs) {
+      setFailed(true);
+      return () => {
+        canvas.removeEventListener('webglcontextlost', onLost);
+        canvas.removeEventListener('webglcontextrestored', onRestored);
+      };
+    }
+    const prog = gl.createProgram();
+    if (!prog) {
+      setFailed(true);
+      return () => {
+        canvas.removeEventListener('webglcontextlost', onLost);
+        canvas.removeEventListener('webglcontextrestored', onRestored);
+      };
+    }
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      setFailed(true);
+      return () => {
+        canvas.removeEventListener('webglcontextlost', onLost);
+        canvas.removeEventListener('webglcontextrestored', onRestored);
+      };
+    }
     gl.useProgram(prog);
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -86,6 +121,10 @@ export const ShaderField: React.FC<{ tone?: 'light' | 'dark'; className?: string
     let visible = false;
     const start = performance.now();
     const draw = (now: number) => {
+      if (gl.isContextLost()) {
+        setFailed(true);
+        return;
+      }
       resize();
       mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
@@ -107,6 +146,8 @@ export const ShaderField: React.FC<{ tone?: 'light' | 'dark'; className?: string
       cancelAnimationFrame(raf);
       io.disconnect();
       window.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [tone]);
@@ -116,7 +157,7 @@ export const ShaderField: React.FC<{ tone?: 'light' | 'dark'; className?: string
       className={`absolute inset-0 ${tone === 'dark' ? 'bg-[radial-gradient(ellipse_at_70%_30%,#1d3fae_0%,#0C1D48_60%)]' : 'bg-[radial-gradient(ellipse_at_70%_20%,#dbe4fb_0%,#FAFAF7_60%)]'} ${className}`}
       aria-hidden="true"
     >
-      <canvas ref={ref} className="h-full w-full" />
+      {!failed && <canvas ref={ref} className="h-full w-full" />}
     </div>
   );
 };

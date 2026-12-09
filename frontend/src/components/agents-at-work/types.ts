@@ -30,6 +30,7 @@ export interface MarqueeRect {
   w: number;
   h: number;
   agentColor: string;
+  agentTextColor: string;
   agentName: string;
 }
 

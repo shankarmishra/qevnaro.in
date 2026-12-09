@@ -5,7 +5,9 @@ import { ArrowUp } from 'lucide-react';
 import { QevnaroLogo } from './common/QevnaroLogo';
 import { Button } from './ui/Button';
 import { SERVICE_GROUPS, SERVICE_SHORT } from '../data/services';
-import { offices, site, whatsappLink } from '../lib/site';
+import { site, whatsappLink } from '../lib/site';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 const COMPANY = [
   { to: '/about', label: 'About' },
@@ -74,8 +76,8 @@ export const Footer: React.FC = () => {
             <QevnaroLogo tone="light" markSize={34} />
           </Link>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-fg-soft">
-            A technology and digital growth agency. We design, build and grow websites, apps and brands for
-            businesses across India.
+            A remote-first technology and digital growth agency. We design, build and grow websites, apps and brands for
+            businesses across India and worldwide.
           </p>
           <ul className="mt-6 space-y-1.5 text-[15px] text-fg-soft">
             {site.email && <li><a href={`mailto:${site.email}`} className={linkCls}>{site.email}</a></li>}
@@ -106,27 +108,15 @@ export const Footer: React.FC = () => {
           ))}
         </nav>
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-span-3 lg:grid-cols-1">
+        <div className="lg:col-span-3">
           <nav aria-label="Company">
             <h3 className={colTitle}>Company</h3>
-            <ul className="mt-4 grid grid-cols-1 gap-y-2.5 lg:grid-cols-2 lg:gap-x-6">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {COMPANY.map((l) => (
                 <li key={l.to}><Link to={l.to} className={linkCls}>{l.label}</Link></li>
               ))}
             </ul>
           </nav>
-          <div>
-            <h3 className={colTitle}>Offices</h3>
-            <ul className="mt-4 space-y-2.5">
-              {offices.map((o) => (
-                <li key={o.slug}>
-                  <Link to={`/locations/${o.slug}`} className={linkCls}>
-                    {o.city}, {o.locality}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
 
@@ -134,7 +124,7 @@ export const Footer: React.FC = () => {
 
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-start justify-between gap-4 py-6 text-[13px] text-fg-muted sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Qevnaro. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} Qevnaro. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link to="/privacy-policy" className="hover:text-fg">Privacy Policy</Link></li>
             <li><Link to="/terms-and-conditions" className="hover:text-fg">Terms &amp; Conditions</Link></li>

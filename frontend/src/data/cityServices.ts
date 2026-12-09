@@ -1,6 +1,6 @@
 import { CITIES, COUNTRIES, COUNTRY_SERVICE_SLUGS, type City } from './geo';
 
-/** Services that have clear local search intent and get a page per office city. */
+/** Services that have clear local search intent across key metros. */
 export const CITY_SERVICE_SLUGS = [
   'web-development',
   'mobile-app-development',
@@ -25,7 +25,7 @@ interface CityServiceContent {
   titleNoun: string;
   /** One-paragraph plain answer to "what do you do". */
   what: string;
-  /** Hand-written local angle and typical projects, for the two office cities. */
+  /** Hand-written local angle and typical projects for featured metro markets. */
   angle?: Record<CitySlug, string>;
   typical?: Record<CitySlug, string[]>;
   includes: string[];
@@ -184,8 +184,9 @@ export const CITY_SERVICES: Record<string, CityServiceContent> = {
   },
 };
 
-/** Which services have a page for a given city. Office cities get all eight; other metros six. */
-export const servicesForCity = (c: City): readonly string[] => (c.office ? CITY_SERVICE_SLUGS : METRO_SERVICE_SLUGS);
+/** Which services have a page for a given city. Featured metros get all eight; other metros six. */
+export const servicesForCity = (c: City): readonly string[] =>
+  c.slug === 'noida' || c.slug === 'bengaluru' ? CITY_SERVICE_SLUGS : METRO_SERVICE_SLUGS;
 
 /** Every city and country that has a page for a given service. */
 export const placesForService = (service: string) => ({
@@ -199,19 +200,13 @@ export const placePaths = () => [
   ...COUNTRIES.flatMap((c) => COUNTRY_SERVICE_SLUGS.map((s) => `/services/${s}/${c.slug}`)),
 ];
 
-/** Questions people ask about hiring locally, answered honestly for office and remote cities. */
+/** Questions people ask about hiring remotely for local markets. */
 export const cityFaqs = (label: string, c: City) => {
-  const office = c.office;
   return [
-    office
-      ? {
-          q: `Do you work with businesses across ${c.name}, or only near ${office.locality}?`,
-          a: `Our ${c.name} office is in ${office.locality}, and we work with businesses across ${c.areas.join(', ')}. Most projects run over video calls and shared documents, with in-person meetings when they are useful.`,
-        }
-      : {
-          q: `Do you have an office in ${c.name}?`,
-          a: `No. Our offices are in Noida and Bengaluru, and we work with ${c.name} businesses remotely, over video calls, WhatsApp and shared project boards. For larger projects we can plan in-person meetings.`,
-        },
+    {
+      q: `How does Qevnaro work with businesses in ${c.name}?`,
+      a: `We work with businesses across ${c.areas.join(', ')} remotely over video calls, WhatsApp and shared project boards, with planned on-site meetings for larger engagements.`,
+    },
     {
       q: `How much does ${label.toLowerCase()} cost in ${c.name}?`,
       a: 'It depends on scope, not on the city. We agree what is included, write it down with a timeline, and quote for that. The pricing page explains what moves the cost up or down, and a short call is usually enough for a realistic range.',

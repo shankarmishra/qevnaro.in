@@ -10,11 +10,11 @@ export const site = {
   url: 'https://www.qevnaro.in',
   tagline: 'Build Better. Grow Smarter. Move Forward.',
   description:
-    'Qevnaro is a technology and digital growth agency in Noida and Bengaluru, India. It builds websites, web and mobile apps, and runs SEO, GEO, paid campaigns, branding and AI automation for growing businesses.',
+    'Qevnaro is a technology and digital growth agency. It builds websites, web and mobile apps, and runs SEO, GEO, paid campaigns, branding and AI automation for growing businesses in India and worldwide.',
   email: (env.VITE_CONTACT_EMAIL as string | undefined) || 'qevnaro@gmail.com',
   phone: (env.VITE_CONTACT_PHONE as string | undefined) || '+91 87965 30323',
   whatsapp: ((env.VITE_WHATSAPP_NUMBER as string | undefined) || '918796530323').replace(/\D/g, ''),
-  address: (env.VITE_CONTACT_ADDRESS as string | undefined) || 'Noida Sector 62 & Bengaluru HSR Layout, India',
+  address: (env.VITE_CONTACT_ADDRESS as string | undefined) || '',
   formEndpoint: (env.VITE_FORM_ENDPOINT as string | undefined) || '',
   /** Search engine verification codes and analytics, all optional. */
   googleVerification: (env.VITE_GOOGLE_SITE_VERIFICATION as string | undefined) || '',
@@ -29,37 +29,6 @@ export const site = {
     youtube: (env.VITE_SOCIAL_YOUTUBE as string | undefined) || '',
   },
 };
-
-export interface Office {
-  slug: 'noida' | 'bengaluru';
-  city: string;
-  locality: string;
-  region: string;
-  postalCode: string;
-  /** Nearby areas and cities served from this office. */
-  serves: string[];
-}
-
-export const offices: Office[] = [
-  {
-    slug: 'noida',
-    city: 'Noida',
-    locality: 'Sector 62',
-    region: 'Uttar Pradesh',
-    postalCode: '201309',
-    serves: ['Noida', 'Greater Noida', 'Delhi', 'Ghaziabad', 'Gurugram', 'Faridabad'],
-  },
-  {
-    slug: 'bengaluru',
-    city: 'Bengaluru',
-    locality: 'HSR Layout',
-    region: 'Karnataka',
-    postalCode: '560102',
-    serves: ['HSR Layout', 'Koramangala', 'Indiranagar', 'Whitefield', 'Electronic City', 'Marathahalli'],
-  },
-];
-
-export const getOffice = (slug?: string) => offices.find((o) => o.slug === slug);
 
 export const whatsappLink = (text = 'Hi Qevnaro, I would like to discuss a project.') =>
   site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '';

@@ -28,7 +28,7 @@ export const WhySection: React.FC = () => (
               business cares about.
             </p>
           </Reveal>
-          <div className="mt-10 hidden aspect-square w-full max-w-sm rounded-[var(--radius-xl)] bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#e9edf7_55%,#cfd8ef_100%)] lg:block">
+          <div className="mt-10 hidden aspect-square w-full max-w-sm rounded-[var(--radius-xl)] border border-white/15 bg-[radial-gradient(circle_at_50%_45%,#f4f7fe_0%,#dce5f9_62%,#a9bdf0_100%)] shadow-[0_28px_64px_-24px_rgba(0,0,0,0.65)] lg:block">
             <ServiceObject kind="automate" className="h-full w-full" />
           </div>
         </div>
@@ -41,7 +41,7 @@ export const WhySection: React.FC = () => (
             className="sticky mb-5 last:mb-0"
             style={{ top: `calc(7rem + ${i * 14}px)`, zIndex: i + 1 }}
           >
-            <div className="rounded-[var(--radius-lg)] border border-white/10 bg-[#11255a] p-8 shadow-[0_-24px_48px_-28px_rgba(0,0,0,0.6)] sm:p-10">
+            <div className="rounded-[var(--radius-lg)] border border-white/10 bg-[#11255a] p-8 shadow-[0_-24px_48px_-28px_rgba(0,0,0,0.6)] transition-colors duration-300 hover:border-[#7FA8FF]/35 hover:bg-[#142a64] sm:p-10">
               <div className="flex items-start gap-6">
                 <span className="serif-accent text-5xl leading-none text-[#7FA8FF]">{String(i + 1).padStart(2, '0')}</span>
                 <div>

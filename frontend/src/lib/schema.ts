@@ -1,4 +1,4 @@
-import { offices, site } from './site';
+import { site } from './site';
 
 /** Schema.org builders. Every page composes its JSON-LD from these so the entity data stays consistent. */
 
@@ -18,15 +18,14 @@ export const organizationSchema = () => ({
   email: site.email,
   telephone: site.phone,
   priceRange: '₹₹',
-  address: offices.map((o) => ({
-    '@type': 'PostalAddress',
-    streetAddress: o.locality,
-    addressLocality: o.city,
-    addressRegion: o.region,
-    postalCode: o.postalCode,
-    addressCountry: 'IN',
-  })),
-  areaServed: [{ '@type': 'Country', name: 'India' }, ...offices.map((o) => ({ '@type': 'City', name: o.city }))],
+  areaServed: [
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'Australia' },
+    { '@type': 'Country', name: 'Canada' },
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: site.phone,
@@ -84,32 +83,6 @@ export const faqSchema = (faqs: { q: string; a: string }[]) => ({
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 });
-
-export const localBusinessSchema = (slug: string) => {
-  const o = offices.find((x) => x.slug === slug);
-  if (!o) return null;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${site.url}/locations/${o.slug}#office`,
-    name: `${site.name} ${o.city}`,
-    url: `${site.url}/locations/${o.slug}`,
-    parentOrganization: { '@id': ORG_ID },
-    image: `${site.url}/og/home.jpg`,
-    telephone: site.phone,
-    email: site.email,
-    priceRange: '₹₹',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: o.locality,
-      addressLocality: o.city,
-      addressRegion: o.region,
-      postalCode: o.postalCode,
-      addressCountry: 'IN',
-    },
-    areaServed: o.serves.map((name) => ({ '@type': 'Place', name })),
-  };
-};
 
 export const creativeWorkSchema = (o: { name: string; description: string; path: string; image: string; url: string }) => ({
   '@context': 'https://schema.org',

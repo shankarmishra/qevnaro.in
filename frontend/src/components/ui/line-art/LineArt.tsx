@@ -62,11 +62,11 @@ const R = (props: React.ComponentProps<typeof motion.rect> & { i?: number; dFact
 };
 
 const Accent = ({ children }: { children: React.ReactNode }) => (
-  <g style={{ color: '#5B9BFF' }}>{children}</g>
+  <g style={{ color: '#3175FE' }}>{children}</g>
 );
 
 const CyanAccent = ({ children }: { children: React.ReactNode }) => (
-  <g style={{ color: '#38BDF8' }}>{children}</g>
+  <g style={{ color: '#0E7490' }}>{children}</g>
 );
 
 /* ---------- Technical Blueprint HUD Frame ---------- */
@@ -312,7 +312,7 @@ const Design = () => (
           y={y - 5}
           width="10"
           height="10"
-          fill="#07090E"
+          fill="var(--color-surface)"
           stroke="currentColor"
           strokeWidth="1.6"
           animate={{ scale: [1, 1.25, 1] }}
@@ -421,7 +421,7 @@ const AI = () => (
           {i > 0 && (
             <P i={i} d={`M 200 160 L ${x} ${y}`} strokeWidth={1.1} strokeDasharray="4 3" opacity="0.6" />
           )}
-          <C i={i} cx={x} cy={y} r={i === 0 ? 36 : 16} fill="#07090E" strokeWidth={1.4} />
+          <C i={i} cx={x} cy={y} r={i === 0 ? 36 : 16} fill="var(--color-surface)" strokeWidth={1.4} />
         </g>
       )
     )}

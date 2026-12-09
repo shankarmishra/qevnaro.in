@@ -10,7 +10,7 @@ import { SERVICE_GROUPS } from '../data/services';
 import { COMPANY, TEAM } from '../data/team';
 import { organizationSchema } from '../lib/schema';
 import { projects } from '../lib/projects';
-import { offices, site } from '../lib/site';
+import { site } from '../lib/site';
 
 const principles = [
   ['Start with the goal', 'Every project begins with what you want to change in your business, not with a list of features.'],
@@ -49,8 +49,8 @@ export function About() {
   return (
     <div className="bg-canvas text-fg">
       <SEO
-        title="About Qevnaro: A Technology and Digital Growth Agency in Noida and Bengaluru"
-        description="Qevnaro is a digital agency with offices in Noida and Bengaluru. Engineers, designers and marketers work as one team to build websites, apps and the marketing that grows them."
+        title="About Qevnaro: A Technology and Digital Growth Agency"
+        description="Qevnaro is a remote-first digital agency. Engineers, designers and marketers work as one team to build websites, apps and the marketing that grows them."
         path="/about"
         jsonLd={jsonLd}
       />
@@ -80,7 +80,7 @@ export function About() {
           />
           <dl className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['Offices', offices.map((o) => o.city).join(' and ')],
+              ['Coverage', 'India & 5 global markets'],
               ['Live products built', projects.map((p) => p.name).join(', ')],
               ['Services', `${SERVICE_GROUPS.reduce((n, g) => n + g.services.length, 0)} across ${SERVICE_GROUPS.length} groups`],
               ['Motto', site.tagline],
@@ -245,12 +245,14 @@ export function About() {
             ))}
           </ol>
           <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3">
-            {offices.map((o) => (
-              <Link key={o.slug} to={`/locations/${o.slug}`} className="group inline-flex items-center gap-2 text-[15px] font-medium text-fg">
-                <span className="link-underline">{o.city} office</span>
-                <ArrowUpRight className="h-4 w-4 text-fg-muted" />
-              </Link>
-            ))}
+            <Link to="/locations" className="group inline-flex items-center gap-2 text-[15px] font-medium text-fg">
+              <span className="link-underline">Markets we serve in India</span>
+              <ArrowUpRight className="h-4 w-4 text-fg-muted" />
+            </Link>
+            <Link to="/global" className="group inline-flex items-center gap-2 text-[15px] font-medium text-fg">
+              <span className="link-underline">Global delivery</span>
+              <ArrowUpRight className="h-4 w-4 text-fg-muted" />
+            </Link>
           </div>
         </div>
       </section>

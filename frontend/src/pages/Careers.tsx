@@ -3,7 +3,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { PageHero, SectionHead } from '../components/ui/PageHero';
 import { SEO } from '../components/ui/SEO';
 import { FinalCTA } from '../components/home/FinalCTA';
-import { offices, site } from '../lib/site';
+import { site } from '../lib/site';
 
 const areas = ['Engineering', 'Design', 'Marketing and SEO', 'Content and video', 'Project management'];
 
@@ -18,7 +18,7 @@ export function Careers() {
     <div className="bg-canvas text-fg">
       <SEO
         title="Careers at Qevnaro: Engineering, Design and Marketing Roles"
-        description="Qevnaro is always open to talented engineers, designers and marketers in Noida and Bengaluru. Tell us what you do and what you would like to work on."
+        description="Qevnaro is always open to talented engineers, designers and marketers working remotely across India and worldwide. Tell us what you do and what you would like to work on."
         path="/careers"
       />
 
@@ -51,7 +51,7 @@ export function Careers() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-fg-muted">Based in {offices.map((o) => o.city).join(' and ')}.</p>
+            <p className="mt-6 text-sm text-fg-muted">Remote-first team collaborating across India and global time zones.</p>
           </div>
           <div className="lg:col-span-7">
             <SectionHead eyebrow="What we look for" title="The qualities that matter to us" accent="matter" />

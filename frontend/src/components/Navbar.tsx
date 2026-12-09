@@ -7,6 +7,7 @@ import { Button } from './ui/Button';
 import { SERVICE_GROUPS, SERVICE_SHORT } from '../data/services';
 import { industries } from '../data/industries';
 import { DUR, EASE } from '../lib/motion';
+import { openCommandMenu } from '../lib/command';
 
 type Panel = 'services' | 'industries' | null;
 
@@ -23,13 +24,18 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
 const triggerCls = (on: boolean) =>
   `inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${on ? 'text-fg' : 'text-fg-soft hover:text-fg'}`;
 
-export const openCommandMenu = () => window.dispatchEvent(new Event('qev:command'));
-
 export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const [panel, setPanel] = useState<Panel>(null);
-  const [mobile, setMobile] = useState(false);
+  const [openPanelState, setOpenPanelState] = useState<{ panel: Exclude<Panel, null>; path: string } | null>(null);
+  const [openMobilePath, setOpenMobilePath] = useState<string | null>(null);
+
+  const panel: Panel = openPanelState?.path === pathname ? openPanelState.panel : null;
+  const mobile = openMobilePath === pathname;
+
+  const setPanel = (next: Panel) => {
+    setOpenPanelState(next ? { panel: next, path: pathname } : null);
+  };
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -38,16 +44,12 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', on);
   }, []);
 
-  // Close everything on navigation and on Escape
-  useEffect(() => {
-    setPanel(null);
-    setMobile(false);
-  }, [pathname]);
+  // Close open panels on Escape; route changes reset via pathname-scoped state above
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setPanel(null);
-        setMobile(false);
+        setOpenPanelState(null);
+        setOpenMobilePath(null);
       }
     };
     window.addEventListener('keydown', on);
@@ -60,7 +62,7 @@ export const Navbar: React.FC = () => {
     };
   }, [mobile]);
 
-  const solid = scrolled || panel !== null;
+  const solid = scrolled || panel !== null || mobile;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setPanel(null)}>
@@ -108,15 +110,18 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={openCommandMenu}
-              aria-label="Search the site"
-              className="hidden h-10 w-10 place-items-center rounded-full text-fg-soft transition-colors hover:bg-elevated hover:text-fg md:grid"
+              aria-label="Search the site (Ctrl K)"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-fg-soft transition-colors hover:bg-elevated hover:text-fg md:h-9 md:w-auto md:gap-2 md:border md:border-line md:bg-surface/75 md:px-3"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4 shrink-0" />
+              <kbd className="hidden rounded border border-line bg-elevated/90 px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-fg-muted md:inline-block">
+                Ctrl K
+              </kbd>
             </button>
             <span className="hidden md:block"><Button to="/contact" size="sm">Start a project</Button></span>
             <button
               type="button"
-              onClick={() => setMobile((m) => !m)}
+              onClick={() => setOpenMobilePath((prev) => (prev === pathname ? null : pathname))}
               aria-label={mobile ? 'Close menu' : 'Open menu'}
               aria-expanded={mobile}
               aria-controls="mobile-menu"

@@ -11,9 +11,7 @@ export interface HeadData {
   jsonLd: object[];
 }
 
-export interface HeadCollector {
-  head?: HeadData;
-}
+export type HeadCollector = (head: HeadData) => void;
 
 export const HeadContext = createContext<HeadCollector | null>(null);
 

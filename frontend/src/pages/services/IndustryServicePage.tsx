@@ -5,7 +5,8 @@ import { Reveal } from '../../components/ui/Reveal';
 import { Accordion } from '../../components/ui/Accordion';
 import { PageHero, SectionHead } from '../../components/ui/PageHero';
 import { QuickAnswer } from '../../components/ui/QuickAnswer';
-import { ServiceObject, objectFor } from '../../components/ui/ServiceObject';
+import { ServiceObject } from '../../components/ui/ServiceObject';
+import { objectFor } from '../../lib/service3d';
 import { SEO } from '../../components/ui/SEO';
 import { FinalCTA } from '../../components/home/FinalCTA';
 import { NotFound } from '../NotFound';
@@ -58,7 +59,7 @@ export default function IndustryServicePage() {
 
       <QuickAnswer
         q={`What does good ${label.toLowerCase()} for ${ind.shortName.toLowerCase()} include?`}
-        a={`${x.needs.slice(0, 3).join('; ')}. Qevnaro delivers this from Noida and Bengaluru for businesses across India and abroad, quoted by scope after a short call.`}
+        a={`${x.needs.slice(0, 3).join('; ')}. Qevnaro delivers this remotely for businesses across India and abroad, quoted by scope after a short call.`}
       />
 
       <section className="section-y border-b border-line bg-surface">

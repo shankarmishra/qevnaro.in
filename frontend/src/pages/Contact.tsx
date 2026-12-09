@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Globe2, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHero } from '../components/ui/PageHero';
 import { Reveal } from '../components/ui/Reveal';
@@ -7,7 +7,7 @@ import { Button } from '../components/ui/Button';
 import { SEO } from '../components/ui/SEO';
 import { SERVICE_GROUPS, SERVICE_SHORT } from '../data/services';
 import { organizationSchema } from '../lib/schema';
-import { offices, site, whatsappLink } from '../lib/site';
+import { site, whatsappLink } from '../lib/site';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -68,8 +68,8 @@ export default function Contact() {
   return (
     <div className="bg-canvas text-fg">
       <SEO
-        title="Contact Qevnaro: Start a Project in Noida or Bengaluru"
-        description="Tell Qevnaro about your website, app, marketing or automation project. Reach us by form, WhatsApp, phone or email. Offices in Noida Sector 62 and Bengaluru HSR Layout."
+        title="Contact Qevnaro: Start a Project"
+        description="Tell Qevnaro about your website, app, marketing or automation project. Reach us by form, WhatsApp, phone or email."
         path="/contact"
         jsonLd={[{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Qevnaro', url: `${site.url}/contact` }, organizationSchema()]}
       />
@@ -214,20 +214,16 @@ export default function Contact() {
                 )}
               </ul>
 
-              <p className="t-micro mt-10 text-fg-muted">Offices</p>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                {offices.map((o) => (
-                  <li key={o.slug}>
-                    <Link to={`/locations/${o.slug}`} className="group flex items-start gap-4 rounded-[var(--radius-md)] border border-line bg-canvas p-5 transition-colors hover:border-line-strong">
-                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
-                      <span>
-                        <span className="block text-[17px] font-medium text-fg">{o.city}</span>
-                        <span className="text-sm text-fg-muted">{o.locality}, {o.region} {o.postalCode}</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <p className="t-micro mt-10 text-fg-muted">Where we work</p>
+              <div className="mt-4 flex items-start gap-4 rounded-[var(--radius-md)] border border-line bg-canvas p-5">
+                <Globe2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
+                <div>
+                  <span className="block text-[17px] font-medium text-fg">Remote-first delivery</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-fg-muted">
+                    Working directly with clients across India, the US, UAE, UK, Australia and Canada via calls, WhatsApp and shared project boards.
+                  </span>
+                </div>
+              </div>
             </div>
           </aside>
         </div>

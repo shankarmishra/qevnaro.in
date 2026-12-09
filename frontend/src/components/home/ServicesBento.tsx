@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Eyebrow, Reveal, SplitHeading } from '../ui/Reveal';
 import { Button } from '../ui/Button';
-import { ServiceObject, objectFor } from '../ui/ServiceObject';
+import { ServiceObject } from '../ui/ServiceObject';
+import { objectFor } from '../../lib/service3d';
 import { SERVICE_GROUPS, SERVICE_SHORT, SERVICES_LIST } from '../../data/services';
 
 /** Four service groups, each with its live 3D object, and every service page linked. */

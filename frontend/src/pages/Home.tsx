@@ -18,7 +18,7 @@ export const Home: React.FC = () => (
   <>
     <SEO
       title="Qevnaro | Web Development, Digital Marketing & AI Automation Agency in India"
-      description="Qevnaro is a technology and digital growth agency in Noida and Bengaluru. We build websites and apps, run SEO, GEO and paid campaigns, and automate operations with AI."
+      description="Qevnaro is a technology and digital growth agency serving India and global markets. We build websites and apps, run SEO, GEO and paid campaigns, and automate operations with AI."
       path="/"
       jsonLd={[organizationSchema(), websiteSchema()]}
     />
